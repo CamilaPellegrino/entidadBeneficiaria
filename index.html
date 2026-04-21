@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DonaTrack - Registro de Necesidades</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+                <h1 class="nav-title">
+                    <img src="images/logo.png" alt="Logo" class="logo">
+                    <span class="title-text">
+                        <span>Dona</span><span class="track">Track</span>
+                    </span>
+                </h1>            
+                <ul class="nav-menu">
+                <li class="nav-item active"><a href="#" data-tab="necesidades">Necesidades</a></li>
+                <li class="nav-item"><a href="#" data-tab="donaciones">Donaciones</a></li>
+                <li class="nav-item"><a href="#" data-tab="confirmar">Confirmar recepción</a></li>
+                <li class="nav-item"><a href="#" data-tab="recorrido">Recorrido</a></li>
+                <li class="nav-item"><a href="#" data-tab="notificaciones">🕭 Notificaciones</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="list-section tab-section active" id="necesidades">
+            <h2>Registrar Nueva Necesidad</h2>
+            <section class="form-section">
+                <form id="necesidad-form">
+                    <div class="form-group">
+                        <label for="categoria">Categoría:</label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="" selected>Selecciona una categoría</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="subcategoria">Subcategoría:</label>
+                        <select id="subcategoria" name="subcategoria" required disabled>
+                            <option value="" selected>Selecciona una subcategoría</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Cantidad:</label>
+                        <div class="cantidad-container">
+                            <div class="cantidad-input">
+                                <label for="cantidad-valor" class="cantidad-label">Valor:</label>
+                                <input type="number" id="cantidad-valor" name="cantidad-valor" required min="1" placeholder="Ej: 5">
+                            </div>
+                            <div class="cantidad-input">
+                                <label for="cantidad-tipo" class="cantidad-label">Unidad:</label>
+                                <select id="cantidad-tipo" name="cantidad-tipo" required>
+                                    <option value="">Selecciona una unidad</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="descripcion">Descripción:</label>
+                        <textarea id="descripcion" name="descripcion" required placeholder="Breve descripción de la necesidad"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de Necesidad:</label>
+                        <div class="radio-group">
+                            <input type="radio" id="recurrente" name="tipo" value="recurrente" required>
+                            <label for="recurrente">Recurrente</label>
+                            <input type="radio" id="extraordinaria" name="tipo" value="extraordinaria" required>
+                            <label for="extraordinaria">Extraordinaria</label>
+                        </div>
+                    </div>
+                    <div class="form-group" id="frecuencia-group" style="display: none;">
+                        <label>Frecuencia:</label>
+                        <div class="frecuencia-container">
+                            <div class="frecuencia-input">
+                                <label for="frecuencia-cantidad" class="frecuencia-label">Cantidad:</label>
+                                <input type="number" id="frecuencia-cantidad" name="frecuencia-cantidad" min="1" placeholder="Ej: 1">
+                            </div>
+                            <div class="frecuencia-input">
+                                <label for="frecuencia-tipo" class="frecuencia-label">Tipo:</label>
+                                <select id="frecuencia-tipo" name="frecuencia-tipo">
+                                    <option value="">Selecciona un tipo</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit">Registrar Necesidad</button>
+                </form>
+            </section>
+
+            <h2>Necesidades Registradas</h2>
+            <div id="necesidades-list">
+                <!-- Las necesidades se mostrarán aquí -->
+            </div>
+        </section>
+
+        <section class="list-section tab-section" id="donaciones" style="display: none;">
+            <h2>Donaciones Asignadas</h2>
+            <div id="donaciones-list">
+                <!-- Las donaciones se mostrarán aquí -->
+            </div>
+        </section>
+
+        <section class="list-section tab-section" id="confirmar" style="display: none;">
+            <h2>Confirmar Recepción de Donaciones</h2>
+            <div class="form-section">
+                <form id="confirmacion-form">
+                    <div class="form-group">
+                        <label for="donacion-recibida">Selecciona una donación:</label>
+                        <select id="donacion-recibida" name="donacion-recibida" required>
+                            <option value="">Selecciona una donación entregada</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="foto-recepcion">Foto de confirmación:</label>
+                        <input type="file" id="foto-recepcion" name="foto-recepcion" accept="image/*" required>
+                        <small>Sube una foto que confirme la recepción de los bienes</small>
+                    </div>
+                    <button type="submit" class="btn-submit">Confirmar Recepción</button>
+                </form>
+            </div>
+            <h2 style="margin-top: 40px;">Donaciones Confirmadas</h2>
+            <div id="confirmaciones-list">
+                <!-- Las confirmaciones se mostrarán aquí -->
+            </div>
+        </section>
+
+        <section class="list-section tab-section" id="recorrido" style="display: none;">
+            <h2>Recorrido del Camión</h2>
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="donacion-en-camino">Selecciona una donación:</label>
+                    <select id="donacion-en-camino" name="donacion-en-camino" required>
+                        <option value="">Selecciona una donación en camino</option>
+                    </select>
+                </div>
+                <div id="mapa"></div>
+                <div id="info-recorrido" style="margin-top: 20px; padding: 16px; background-color: #f8f9fa; border-radius: 6px; border-left: 4px solid #007bff;">
+                    <p id="info-text"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="list-section tab-section" id="notificaciones" style="display: none;">
+            <h2>Notificaciones</h2>
+            <div id="notificaciones-list">
+                <!-- Las notificaciones se mostrarán aquí -->
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <!-- Leaflet JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+</body>
+</html>

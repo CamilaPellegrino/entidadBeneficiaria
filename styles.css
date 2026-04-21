@@ -1,0 +1,675 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #50A699;
+    --primary: #449b8e;
+    --border: #bee5eb;
+    --background: #d1ecf1;
+
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #fff;
+    color: #333;
+    padding: 1rem 0;
+    border-bottom: 1px solid #e9ecef;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.nav-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #495057;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* espacio entre logo y texto */
+
+}
+.title-text {
+  display: inline-flex; /* mantiene DonaTrack unido */
+}
+.nav-title .logo {
+  height: 2em; /* mismo tamaño que la letra */
+  width: auto;
+}
+
+.nav-title .track {
+    color: var(--green);
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+}
+
+.nav-item {
+    margin-left: 20px;
+}
+
+.nav-item a {
+    color: #6c757d;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+
+.nav-item a:hover {
+    background-color: #f8f9fa;
+    color: #495057;
+}
+
+.nav-item.active a {
+    /* background-color: var(--background); */
+    color: var(--green);
+    /* border: var(--border) solid 2px; */
+}
+
+/* Contenedor principal */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Sección del formulario */
+.form-section {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    border: 1px solid #e9ecef;
+}
+
+.form-section h2 {
+    margin-bottom: 25px;
+    color: #495057;
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #495057;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.2s ease;
+    background-color: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--green);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 6px;
+    color: #6c757d;
+    font-size: 0.85rem;
+}
+
+.radio-group {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 500;
+    color: #34495e;
+}
+
+.radio-group input {
+    width: auto;
+    margin-right: 10px;
+    accent-color: #667eea;
+}
+
+.btn-submit {
+    background-color: var(--green);
+    color: #fff;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
+    display: block;
+}
+
+.btn-submit:hover {
+    background-color: var(--primary);
+}
+
+/* Sección de lista */
+.list-section {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e9ecef;
+}
+
+.list-section h2 {
+    margin-bottom: 25px;
+    color: #2c3e50;
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+#donaciones h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.necesidad-item {
+    border: 1px solid #e9ecef;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    background-color: #f8f9fa;
+    transition: background-color 0.2s ease;
+}
+
+.necesidad-item:hover {
+    background-color: #e9ecef;
+}
+
+.necesidad-item h3 {
+    margin-bottom: 12px;
+    color: #495057;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.necesidad-item p {
+    margin-bottom: 6px;
+    color: #6c757d;
+    font-size: 0.95rem;
+}
+
+.necesidad-item ul {
+    margin-top: 15px;
+    padding-left: 20px;
+}
+
+.necesidad-item li {
+    margin-bottom: 5px;
+    color: #495057;
+}
+
+/* Donación Items */
+.donacion-item {
+    border: 1px solid #e9ecef;
+    padding: 24px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background-color: #fff;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+}
+
+.donacion-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: #dee2e6;
+}
+
+.donacion-id {
+    display: inline-block;
+    padding: 4px 10px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #495057;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.donacion-estado {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    width: fit-content;
+    text-transform: capitalize;
+}
+
+.donacion-estado.estado-asignado {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+.donacion-estado.estado-en-camino {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+.donacion-estado.estado-entregado {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.donacion-titulo {
+    margin-bottom: 12px;
+    color: #2c3e50;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.donacion-subcategoria {
+    color: #6c757d;
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+.bienes-label {
+    margin-top: 16px;
+    margin-bottom: 10px;
+    color: #495057;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.bienes-lista {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+.bienes-lista li {
+    margin-bottom: 8px;
+    color: #495057;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.bien-cantidad {
+    color: #6c757d;
+    font-weight: 500;
+}
+
+/* Sugerencia en donaciones */
+.donacion-sugerencia {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background-color: #e7f3ff;
+    border-left: 4px solid var(--green);
+    border-radius: 4px;
+}
+
+.donacion-sugerencia p {
+    margin: 0;
+    color: #004085;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.sugerencia-link {
+    color: var(--green);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.sugerencia-link:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+/* Confirmación items */
+.confirmacion-item {
+    border: 1px solid #e9ecef;
+    padding: 24px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background-color: #fff;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.confirmacion-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: #dee2e6;
+}
+
+.confirmacion-id {
+    display: inline-block;
+    padding: 4px 10px;
+    background-color: #d4edda;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #155724;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+    border: 1px solid #c3e6cb;
+}
+
+.confirmacion-item h3 {
+    margin-bottom: 12px;
+    color: #2c3e50;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.confirmacion-item p {
+    margin-bottom: 8px;
+    color: #495057;
+    font-size: 0.95rem;
+}
+
+.confirmacion-item ul {
+    margin: 12px 0 16px 20px;
+    list-style: none;
+}
+
+.confirmacion-item li {
+    margin-bottom: 6px;
+    color: #495057;
+    font-size: 0.95rem;
+}
+
+.foto-confirmacion {
+    margin-top: 16px;
+    text-align: center;
+}
+
+.foto-thumb {
+    max-width: 300px;
+    max-height: 300px;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Notificaciones */
+.notificacion-item {
+    border-left: 4px solid var(--green);
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 6px;
+    background-color: #f8f9fa;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.notificacion-item:hover {
+    background-color: #e9ecef;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.notificacion-item.notificacion-asignacion {
+    border-left-color: #28a745;
+    background-color: #f0f7f4;
+}
+
+.notificacion-item.notificacion-cambio-estado {
+    border-left-color: #ffc107;
+    background-color: #fffef5;
+}
+
+.notificacion-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.notificacion-icono {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.notificacion-titulo-container {
+    flex: 1;
+}
+
+.notificacion-tipo {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.notificacion-donacion {
+    margin: 0;
+    color: #495057;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.notificacion-fecha {
+    font-size: 0.85rem;
+    color: #6c757d;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.notificacion-mensaje {
+    margin: 0 0 8px 0;
+    color: #495057;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.notificacion-estado {
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin: 0;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Mapa y recorrido */
+#mapa {
+    width: 100%;
+    height: 500px;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    margin-top: 20px;
+}
+
+/* Estilos para marcadores del mapa (configurados en JavaScript) */
+.mapa-marcador-camion {
+    background-color: #FF6B6B;
+    border-color: #C92A2A;
+}
+
+.mapa-marcador-destino {
+    background-color: #51CF66;
+    border-color: #2B8A3E;
+}
+
+/* Cantidad container */
+.cantidad-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.cantidad-input {
+    display: flex;
+    flex-direction: column;
+}
+
+.cantidad-label {
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #495057;
+}
+
+.cantidad-input input,
+.cantidad-input select {
+    padding: 12px 16px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.2s ease;
+    background-color: #fff;
+}
+
+.cantidad-input input:focus,
+.cantidad-input select:focus {
+    outline: none;
+    border-color: var(--green);
+}
+
+/* Frecuencia container */
+.frecuencia-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.frecuencia-input {
+    display: flex;
+    flex-direction: column;
+}
+
+.frecuencia-label {
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #495057;
+}
+
+.frecuencia-input input,
+.frecuencia-input select {
+    padding: 12px 16px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.2s ease;
+    background-color: #fff;
+}
+
+.frecuencia-input input:focus,
+.frecuencia-input select:focus {
+    outline: none;
+    border-color: var(--green);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-item {
+        margin-left: 10px;
+        margin-bottom: 5px;
+    }
+
+    .container {
+        padding: 0 15px;
+    }
+
+    .form-section,
+    .list-section {
+        padding: 20px;
+    }
+
+    .form-section h2,
+    .list-section h2 {
+        font-size: 1.4rem;
+    }
+
+    .radio-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cantidad-container {
+        grid-template-columns: 1fr;
+    }
+
+    .frecuencia-container {
+        grid-template-columns: 1fr;
+    }
+
+    .notificacion-header {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .notificacion-fecha {
+        margin-top: 8px;
+    }
+
+    #mapa {
+        height: 400px;
+    }
+}
